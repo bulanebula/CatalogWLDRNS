@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>WLDRNS — Katalog Koleksi | Official Shopee</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- SwiperJS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f5f0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1f1e1c;
+      line-height: 1.4;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.8rem 1.5rem 3rem;
+    }
+
+    /* ===== HEADER BANNER GAMBAR (dari file BANNERSHOPEE1.png) ===== */
+    .hero-image {
+      width: 100%;
+      margin-bottom: 2rem;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      background: #1a1612;
+    }
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .hero-image img:hover {
+      transform: scale(1.01);
+    }
+
+    /* brand header */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .brand-logo {
+      font-size: 2.5rem;
+      letter-spacing: 6px;
+      font-weight: 600;
+    }
+    .brand-logo span {
+      font-weight: 300;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+    }
+    .brand-tagline {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #6b6257;
+    }
+    .intro {
+      max-width: 100%;
+      margin: 0.8rem auto 0;
+      font-size: 1rem;
+      background: #f0ede8;
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      color: #4a443c;
+    }
+
+    /* action bar */
+    .action-bar {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1.8rem 0 2rem;
+      flex-wrap: wrap;
+    }
+    .btn-icon {
+      background: #1e1c19;
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      border: 1px solid #2d2a26;
+    }
+    .btn-icon i { font-size: 1.1rem; }
+    .btn-icon:hover { background: #3f3a34; transform: translateY(-2px); }
+    .btn-wa { background: #25D366; border-color: #1da15a; color: #1e1c19; }
+    .btn-wa:hover { background: #20b85a; }
+    .btn-shopee { background: #ee4d2d; border-color: #c93e1f; }
+    .btn-ig { background: #d62976; border-color: #bc2b67; }
+
+    /* produk grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2.2rem;
+      margin-top: 0.5rem;
+    }
+    .product-card {
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #ece7e0;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+    }
+    .swiper {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      background: #fefaf5;
+    }
+    .swiper-slide {
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #1e1c19cc;
+      backdrop-filter: blur(4px);
+      color: white;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 40px;
+      z-index: 10;
+      font-weight: 500;
+    }
+    .product-info {
+      padding: 1.2rem 1.2rem 1.4rem;
+    }
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .product-sub {
+      font-size: 0.75rem;
+      color: #8b7f6f;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      border-left: 3px solid #d4cbbc;
+      padding-left: 8px;
+    }
+    .price {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #27221c;
+      margin: 0.5rem 0 0.6rem;
+    }
+    .price small {
+      font-size: 0.7rem;
+      font-weight: 400;
+    }
+    .desc {
+      font-size: 0.84rem;
+      color: #3e3a35;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+      border-top: 1px dashed #e6dfd6;
+      padding-top: 0.7rem;
+    }
+    .size-chart {
+      background: #f6f3ef;
+      border-radius: 20px;
+      padding: 0.6rem 1rem;
+      margin: 0.8rem 0;
+      font-size: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .size-item {
+      flex: 1;
+      text-align: center;
+      font-weight: 500;
+    }
+    .size-label {
+      font-weight: 700;
+      color: #644f3c;
+      display: block;
+    }
+    .shop-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f3efea;
+      padding: 8px 18px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2b2620;
+      transition: 0.2s;
+      margin-top: 4px;
+    }
+    .shop-link i { color: #ee4d2d; }
+    .shop-link:hover {
+      background: #ee4d2d;
+      color: white;
+    }
+    .shop-link:hover i { color: white; }
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e2dbd1;
+      font-size: 0.75rem;
+      color: #7f756a;
+    }
+    @media (max-width: 680px) {
+      .container { padding: 1rem 1rem 2rem; }
+      .products-grid { gap: 1.5rem; }
+      .btn-icon { padding: 0.5rem 1.2rem; font-size: 0.8rem; }
+    }
+    .swiper-button-next, .swiper-button-prev {
+      background-color: rgba(255,255,240,0.7);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      backdrop-filter: blur(4px);
+    }
+    .swiper-button-next:after, .swiper-button-prev:after {
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .swiper-pagination-bullet-active {
+      background: #5e4b38;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero-image">
+    <img src="img/header.png" alt="Header">
+  </div>
+
+  <!-- Brand header & intro) -->
+  <div class="brand-header">
+    <div class="brand-logo">CATALOG</div>
+    <div class="brand-tagline">EXPLORING THE GOOD LIFE · MADE FOR EVERYDAY JOURNEY</div>
+    <div class="intro">
+      <i style="margin-right: 6px;"></i> WLDRNS — Fashion brand of indie movement from Serang, Indonesia, we create a natural design with high quality materials, as the brand continues to grow, so will our medium of art, we hope to continue to share with you the pieces we create
+    </div>
+  </div>
+
+  <!-- Tombol aksi: WhatsApp, Shopee, Instagram -->
+  <div class="action-bar">
+    <a href="https://wa.me/6281234567890?text=Halo%20WLDRNS%2C%20saya%20tertarik%20dengan%20koleksi%20baju%20kalian" target="_blank" class="btn-icon btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    <a href="https://shopee.co.id/wldrns_official" target="_blank" class="btn-icon btn-shopee"><i class="fas fa-store"></i> Shopee</a>
+    <a href="https://www.instagram.com/vastoresportswear?igsh=OWk5dmZncHRzOTZx" target="_blank" class="btn-icon btn-ig"><i class="fab fa-instagram"></i> Instagram</a>
+  </div>
+
+  <!-- Grid Produk: 4 produk, 2 diantaranya Hanging Walet -->
+  <div class="products-grid" id="productGrid"></div>
+  <div class="footer-note">
+    <i class="fas fa-tshirt"></i> WLDRNS — setiap karya menggunakan material berkualitas tinggi. <br>
+    Klik tombol "Beli di Shopee" untuk langsung membeli. Terima kasih atas dukungan!
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Data Produk (4 item: 2 Hanging Walet + 2 core series)
+  const products = [
+    {
+      id: 1,
+      name: "WLDRNS - MOUNT BLACK",
+      sub: "T-SHIRT . Black",
+      price: 135000,
+      description: "Oversize T-shirt, 100% Catton, comber 24w, with plastisol ink, manual print.",
+      sizeChart: { M: "52 cm", L: "55 cm", XL: "57 cm"},
+      images: [ 
+        "img/Katalog1.jpg",
+        "img/Katalog1Depan.jpg",
+        "img/Katalog1Belakang.jpg",
+        "img/sizechart.jpg"
+        ],
+      isOversizeTshirt: true,
+      shopeeLink: "https://shopee.co.id/product/1234567890/1111111111?utm_source=wldrns"
+    },
+    {
+      id: 2,
+      name: "WLDRNS - SUNNY",
+      sub: "T-SHIRT . Black",
+      price: 135000,
+      description:"Oversize T-shirt, 100% Catton, comber 24w, with plastisol ink, manual print.",
+      sizeChart: { M: "52 cm", L: "55 cm", XL: "57 cm"},
+      images: [
+        "img/Katalog2.jpg",
+        "img/Katalog2Depan.jpg",
+        "img/Katalog2Belakang.jpg",
+        "img/sizechart.jpg"
+      ],
+      isOversizeTshirt: true,
+      shopeeLink: "https://shopee.co.id/product/1234567890/2222222222?utm_source=wldrns"
+    },
+    {
+      id: 3,
+      name: "WLDRNS - SUNFLOWER",
+      sub: "T-SHIRT . Black",
+      price: 135000,
+      description: "Oversize T-shirt, 100% Catton, comber 24w, with plastisol ink, manual print.",
+      sizeChart: { M: "52 cm", L: "55 cm", XL: "57 cm"},
+      images: [
+        "img/Katalog3.jpg",
+        "img/Katalog3Depan.jpg",
+        "img/Katalog3Belakang.jpg",
+        "img/sizechart.jpg"
+      ],
+      isOversizeTshirt: true,
+      shopeeLink: "https://shopee.co.id/product/1234567890/3333333333?utm_source=wldrns"
+    },
+    {
+      id: 4,
+      name: "WLDRNS - MISKA",
+      sub: "HANGING WALLET . Midnight Blue",
+      price: 69000,
+      description: "Outer Fabric Polyester D1000, Water Repelent Fabric, Inner Fabric Ripstop, YKK Zipper, Strap Webbing Adjustable, with Netal Hook",
+      size: "13cm x 9cm x 2cm",
+      images: [
+        "img/HWM1.JPG",
+        "img/HWM2.JPG",
+        "img/HWM3.JPG",
+        "img/HWM4.JPG"
+      ],
+      isHangingWalet: true,
+      shopeeLink: "https://shopee.co.id/product/1234567890/4444444444?utm_source=wldrns"
+    },
+    {
+      id: 5,
+      name: "WLDRNS - MISKA",
+      sub: "HANGING WALLET . Coal Black",
+      price: 69000,
+      description: "Outer Fabric Polyester D1000, Water Repelent Fabric, Inner Fabric Ripstop, YKK Zipper, Strap Webbing Adjustable, with Netal Hook",
+      size: "13cm x 9cm x 2cm",
+      images: [
+        "img/HWB1.JPG",
+        "img/HWB2.JPG",
+        "img/HWB3.JPG",
+        "img/HWB4.JPG"
+      ],
+      isHangingWalet: true,
+      shopeeLink: "https://shopee.co.id/product/1234567890/4444444444?utm_source=wldrns"
+    },
+    {
+      id: 6,
+      name: "WLDRNS - DELIVE",
+      sub: "T-SHIRT . White",
+      price: 135000,
+      description: "Oversize T-shirt, 100% Catton, comber 24w, with plastisol ink, manual print.",
+      sizeChart: { M: "52 cm", L: "55 cm", XL: "57 cm"},
+      images: [
+        "img/white2.JPG",
+        "img/white1.JPG",
+        "img/sizechart.jpg"
+      ],
+      isOversizeTshirt: true,
+      shopeeLink: "https://shopee.co.id/product/1234567890/3333333333?utm_source=wldrns"
+    },
+  ];
+
+  function renderSizeChart(chartObj) {
+    let html = `<div class="size-chart">`;
+    for (const [size, measurement] of Object.entries(chartObj)) {
+      html += `<div class="size-item"><span class="size-label">${size}</span> ${measurement}</div>`;
+    }
+    html += `</div>`;
+    return html;
+  }
+
+  function buildProductCards() {
+    const grid = document.getElementById('productGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    
+    products.forEach((prod, idx) => {
+      const swiperId = `swiper-${prod.id}-${idx}`;
+      let slidesHtml = '';
+      prod.images.forEach((imgUrl, i) => {
+        slidesHtml += `<div class="swiper-slide"><img src="${imgUrl}" alt="${prod.name} - foto ${i+1}" loading="lazy"></div>`;
+      });
+      
+      let badgeHtml = '';
+      if (prod.isOversizeTshirt) {
+        badgeHtml = `<div class="product-badge"><i class="fas fa-tshirt"></i> Oversize T-shirt</div>`;
+      } else {
+        badgeHtml = `<div class="product-badge"><i class="fas fa-wallet"></i> Hanging Wallet</div>`;
+      }
+      
+      const formattedPrice = new Intl.NumberFormat('id-ID').format(prod.price);
+      let sizeHtml = "";
+        if (prod.isOversizeTshirt) {
+  sizeHtml = renderSizeChart(prod.sizeChart);
+} else if (prod.isHangingWalet) {
+        sizeHtml = `
+         <div class="size-chart">
+            <div class="size-item">
+            <span class="size-label">SIZE</span>
+            ${prod.size}
+            </div>
+         </div>
+         `;
+        }
+      
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div style="position: relative;">
+          ${badgeHtml}
+          <div class="swiper ${swiperId}" style="overflow:hidden; border-radius: 24px 24px 0 0;">
+            <div class="swiper-wrapper">
+              ${slidesHtml}
+            </div>
+            <div class="swiper-pagination" style="position: relative; margin-top: 6px;"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-title">${prod.name}</div>
+          <div class="product-sub">${prod.sub}</div>
+          <div class="price">Rp ${formattedPrice} <small>+ Ongkir</small></div>
+          <div class="desc">${prod.description}</div>
+          ${sizeHtml}
+          <a href="${prod.shopeeLink}" target="_blank" class="shop-link"><i class="fas fa-shopping-bag"></i> Beli di Shopee →</a>
+        </div>
+      `;
+      grid.appendChild(card);
+      
+      const swiperEl = card.querySelector(`.swiper.${swiperId}`);
+      if (swiperEl) {
+        new Swiper(swiperEl, {
+          loop: true,
+          pagination: {
+            el: swiperEl.querySelector('.swiper-pagination'),
+            clickable: true,
+            dynamicBullets: true,
+          },
+          navigation: {
+            nextEl: swiperEl.querySelector('.swiper-button-next'),
+            prevEl: swiperEl.querySelector('.swiper-button-prev'),
+          },
+          autoplay: false,
+          slidesPerView: 1,
+        });
+      }
+    });
+  }
+  
+  buildProductCards();
+</script>
+</body>
+</html>
